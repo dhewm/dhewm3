@@ -253,10 +253,13 @@ idSoundEmitterLocal *idSoundWorldLocal::AllocLocalSoundEmitter() {
 		}
 	}
 
+	// a recycled emitter is still visible to the async thread
+	Sys_EnterCriticalSection();
 	def->Clear();
 	def->index = index;
 	def->removeStatus = REMOVE_STATUS_ALIVE;
 	def->soundWorld = this;
+	Sys_LeaveCriticalSection();
 
 	return def;
 }

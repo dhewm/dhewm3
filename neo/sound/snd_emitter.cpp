@@ -640,7 +640,10 @@ void idSoundEmitterLocal::Free( bool immediate ) {
 	if ( !immediate ) {
 		removeStatus = REMOVE_STATUS_WAITSAMPLEFINISHED;
 	} else {
+		// the async thread may be mixing this emitter's channels right now
+		Sys_EnterCriticalSection();
 		Clear();
+		Sys_LeaveCriticalSection();
 	}
 }
 
